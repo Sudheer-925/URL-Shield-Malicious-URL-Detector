@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "URL Shield — Malicious URL Detector",
+  "version": "1.0.0",
+  "description": "Detects malicious URLs in real-time using ML. Warns you before you visit a dangerous site.",
+  "permissions": [
+    "tabs",
+    "webNavigation",
+    "storage",
+    "notifications"
+  ],
+  "host_permissions": [
+    "http://localhost:8000/*",
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ]
+}

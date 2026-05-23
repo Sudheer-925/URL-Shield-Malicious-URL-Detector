@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>URL Shield</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 320px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 13px;
+      background: #fff;
+      color: #1a1a1a;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-bottom: 1px solid #e5e5e5;
+    }
+    .header-title { font-size: 14px; font-weight: 600; }
+    .header-sub   { font-size: 11px; color: #888; margin-top: 1px; }
+
+    .status-card {
+      margin: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid transparent;
+    }
+    .status-card.benign    { background: #f0fdf4; border-color: #86efac; }
+    .status-card.malicious { background: #fef2f2; border-color: #fca5a5; }
+    .status-card.unknown   { background: #f8f8f8; border-color: #e5e5e5; }
+
+    .status-label {
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .status-label.benign    { color: #16a34a; }
+    .status-label.malicious { color: #dc2626; }
+    .status-label.unknown   { color: #888; }
+
+    .status-url {
+      margin-top: 5px;
+      font-size: 11px;
+      color: #555;
+      word-break: break-all;
+      line-height: 1.4;
+    }
+
+    .prob-bar-wrap { margin-top: 10px; }
+    .prob-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #666;
+      margin-bottom: 4px;
+    }
+    .prob-bar {
+      height: 5px;
+      background: #e5e5e5;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .prob-fill {
+      height: 100%;
+      border-radius: 3px;
+      transition: width 0.4s ease;
+    }
+    .prob-fill.malicious { background: #dc2626; }
+    .prob-fill.benign    { background: #16a34a; }
+
+    .confidence-badge {
+      display: inline-block;
+      margin-top: 7px;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .confidence-high   { background: #fee2e2; color: #b91c1c; }
+    .confidence-medium { background: #fef3c7; color: #b45309; }
+    .confidence-low    { background: #e0e7ff; color: #4338ca; }
+
+    .check-btn {
+      display: block;
+      width: calc(100% - 24px);
+      margin: 0 12px 12px;
+      padding: 9px;
+      border: none;
+      border-radius: 8px;
+      background: #1a1a1a;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .check-btn:hover    { background: #333; }
+    .check-btn:disabled { background: #aaa; cursor: default; }
+
+    .footer {
+      padding: 8px 16px;
+      border-top: 1px solid #f0f0f0;
+      font-size: 10px;
+      color: #bbb;
+      text-align: center;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 12px; height: 12px;
+      border: 2px solid #ccc;
+      border-top-color: #555;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <div class="header-title">🛡 URL Shield</div>
+    <div class="header-sub">Malicious URL Detector</div>
+  </div>
+</div>
+
+<div id="status-card" class="status-card unknown">
+  <div id="status-label" class="status-label unknown">
+    <span id="status-icon">—</span>
+    <span id="status-text">Checking current tab...</span>
+  </div>
+  <div id="status-url" class="status-url"></div>
+  <div id="prob-wrap" class="prob-bar-wrap" style="display:none">
+    <div class="prob-label">
+      <span>Threat probability</span>
+      <span id="prob-pct">—</span>
+    </div>
+    <div class="prob-bar"><div id="prob-fill" class="prob-fill" style="width:0%"></div></div>
+    <span id="confidence-badge" class="confidence-badge"></span>
+  </div>
+</div>
+
+<button class="check-btn" id="check-btn">Check current URL</button>
+
+<div class="footer">Powered by RandomForest · Model v2.0</div>
+
+<script src="popup.js"></script>
+</body>
+</html>

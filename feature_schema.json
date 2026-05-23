@@ -1,0 +1,31 @@
+{
+    "model_type": "LightGBM",
+    "optimal_threshold": 0.5,
+    "features": [
+        "url_length",
+        "domain_length",
+        "path_length",
+        "query_length",
+        "num_dots",
+        "num_hyphens",
+        "num_underscores",
+        "num_slashes",
+        "num_at_signs",
+        "num_question_marks",
+        "num_ampersands",
+        "num_equals",
+        "num_percent",
+        "num_digits",
+        "num_subdomains",
+        "has_ip_address",
+        "uses_https",
+        "has_port",
+        "tld_length",
+        "url_entropy",
+        "domain_entropy",
+        "path_entropy",
+        "has_suspicious_word",
+        "digit_ratio",
+        "special_char_ratio"
+    ]
+}

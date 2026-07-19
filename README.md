@@ -4,7 +4,7 @@ Welcome to URL Shield!
 This repository contains the complete end-to-end code for a **real-time malicious URL detection system** powered by **LightGBM**, deployed via a **FastAPI REST API**, and accessible through a **Chrome browser extension**.  
 The project detects phishing, malware, defacement, and spam URLs using 25 engineered lexical and structural features — with no reliance on external threat databases at inference time.
 
-#### Created by [Your Name] — Final Year Capstone Project
+#### Created by Sankepalli Sudheer Reddy — Final Year Capstone Project
 
 ---
 
